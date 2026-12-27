@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="reading-wrap directory">
+  <h1>{{ .Title }}</h1>
+  <div class="topics">
+    {{ range .Data.Terms.ByCount }}
+    <a href="{{ .Page.RelPermalink }}"><span class="hash">#</span> {{ .Page.Title }} <small>{{ .Count }}</small></a>
+    {{ else }}<p>还没有标签。</p>{{ end }}
+  </div>
+</section>
+{{ end }}

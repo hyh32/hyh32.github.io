@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $post := eq .Section "posts" }}
+<article class="reading-wrap single">
+  {{ if $post }}<a class="back" href="/posts/">{{ partial "icon.html" "arrow" }}文章归档</a>{{ end }}
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ if $post }}{{ partial "meta.html" . }}{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ with .GetTerms "tags" }}
+    <div class="topics post-topics">
+      {{ range . }}<a href="{{ .RelPermalink }}"><span class="hash">#</span> {{ .LinkTitle }}</a>{{ end }}
+    </div>
+  {{ end }}
+  {{ if $post }}
+  <nav class="post-nav" aria-label="相邻文章">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>新一篇</small>{{ .Title }}</a>{{ end }}
+    {{ with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}"><small>旧一篇</small>{{ .Title }}</a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

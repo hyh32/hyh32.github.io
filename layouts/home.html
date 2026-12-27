@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="hero" aria-labelledby="intro">
+  <div class="landscape">
+    <button class="cottage js-only" data-theme-toggle aria-label="给小屋开灯"></button>
+  </div>
+  <div class="wrap welcome">
+    <h1 id="intro">你好，我是 <span>{{ site.Params.author }}</span></h1>
+    <p>{{ site.Params.description }}</p>
+    <div class="intro-links">
+      <a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}GitHub</a>
+      <a href="/posts/">{{ partial "icon.html" "book" }}文章归档</a>
+    </div>
+  </div>
+</section>
+{{ $posts := where site.RegularPages "Section" "posts" }}
+<section class="wrap latest" aria-labelledby="latest-heading">
+  <div class="section-heading">
+    <h2 id="latest-heading">最新文章</h2>
+    {{ $groups := $posts.GroupByParam "category" }}
+    {{ if gt (len $groups) 1 }}
+    <div class="filters js-only" role="group" aria-label="按分类筛选文章">
+      <button data-category="" aria-pressed="true">全部</button>
+      {{ range $groups }}<button data-category="{{ .Key }}" aria-pressed="false">{{ .Key }}</button>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+  <div id="articles" aria-live="polite">
+    {{ range $posts.ByDate.Reverse }}
+    <article class="entry" data-category="{{ .Params.category }}">
+      <div class="entry-copy">
+        {{ partial "meta.html" . }}
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Description | default (.Summary | plainify | truncate 75) }}</p>
+      </div>
+      {{ with .Params.cover }}<img class="cover" src="{{ . }}" width="360" height="220" loading="lazy" alt="">{{ end }}
+    </article>
+    {{ else }}<p>还没有发布文章。</p>{{ end }}
+  </div>
+  <a class="archive-link" href="/posts/">查看全部文章 {{ partial "icon.html" "arrow" }}</a>
+</section>
+{{ end }}

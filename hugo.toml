@@ -1,0 +1,28 @@
+baseURL = 'https://hyh32.github.io/'
+title = 'Jokak 的小屋'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
+enableRobotsTXT = true
+disableKinds = ['rss']
+
+[params]
+  author = 'Jokak'
+  description = '写代码，做实验，也记下生活里的小事。'
+  github = 'https://github.com/hyh32'
+
+[taxonomies]
+  tag = 'tags'
+
+[outputs]
+  home = ['HTML', 'JSON']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
+
+[markup.highlight]
+  style = 'github-dark'
+
+[markup.goldmark.renderer]
+  unsafe = false

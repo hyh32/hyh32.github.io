@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="reading-wrap directory">
+  {{ if eq .Kind "term" }}
+    <a class="back" href="/tags/">{{ partial "icon.html" "arrow" }}全部标签</a>
+  {{ end }}
+  <h1>{{ if eq .Kind "term" }}<span class="hash">#</span> {{ end }}{{ .Title }}</h1>
+  {{ range .RegularPages.GroupByDate "2006" }}
+    <section class="year">
+      <h2>{{ .Key }}</h2>
+      {{ range .Pages }}
+      <a class="archive-item" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+        <span>{{ .Title }}</span>
+        {{ with .Params.category }}<small>{{ . }}</small>{{ end }}
+      </a>
+      {{ end }}
+    </section>
+  {{ else }}<p>还没有发布文章。</p>{{ end }}
+</div>
+{{ end }}

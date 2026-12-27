@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := site.Title -}}
+  {{- if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end -}}
+  {{- $description := .Description | default site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ .Params.cover | default "/images/lakeside.webp" | absURL }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="/images/cottage.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm-sans-latin.woff2">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { theme = localStorage.getItem('theme') || theme; } catch {}
+    root.dataset.theme = theme;
+  </script>
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "site.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header" id="top" tabindex="-1">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/images/cottage.png" alt="" width="44" height="44">
+        <span>{{ site.Title }}</span>
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>首页</a>
+        <a href="/posts/" {{ if eq .Section "posts" }}aria-current="{{ if .IsPage }}location{{ else }}page{{ end }}"{{ end }}>归档</a>
+        <a href="/tags/" {{ if eq .Section "tags" }}aria-current="{{ if eq .Kind "term" }}location{{ else }}page{{ end }}"{{ end }}>标签</a>
+        <a href="/about/" {{ if eq .RelPermalink "/about/" }}aria-current="page"{{ end }}>关于</a>
+      </nav>
+      <div class="tools js-only">
+        <button class="icon-btn" id="search-toggle" aria-label="搜索文章" title="搜索文章（/）" aria-haspopup="dialog">{{ partial "icon.html" "search" }}</button>
+        <button class="icon-btn" data-theme-toggle aria-label="切换深浅模式">
+          {{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}
+        </button>
+        <button class="icon-btn menu-toggle" aria-label="展开导航" aria-controls="navigation" aria-expanded="false">{{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer wrap">
+    <span>© {{ now.Year }} {{ site.Params.author }}</span>
+    <a href="{{ site.Params.github }}">GitHub</a>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+    {{ partial "icon.html" "up" }}
+  </button>
+  <dialog id="search" aria-label="搜索文章">
+    <div class="search-bar">
+      {{ partial "icon.html" "search" }}
+      <input type="search" placeholder="搜索标题、标签或正文…" aria-label="搜索标题、标签或正文" autocomplete="off" autofocus>
+      <button class="icon-btn" aria-label="关闭搜索" id="close-search">{{ partial "icon.html" "close" }}</button>
+    </div>
+    <p id="search-status" role="status"></p>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>
