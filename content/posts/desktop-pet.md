@@ -3,7 +3,7 @@ title: 桌面宠物怎么知道你摸了它的头？
 date: 2026-12-21
 category: 项目
 tags: [Electron, PixiJS, TypeScript]
-description: 给会动的角色再画一张看不见的色彩图，让每一次点击都能找到对应的部位。
+description: 给角色画一张隐藏的色彩图，分清鼠标点到了头发、衣袖还是桌面。
 cover: /images/cat.webp
 ---
 

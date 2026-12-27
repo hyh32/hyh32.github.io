@@ -27,13 +27,13 @@ cover: /images/desk.webp
 
 ## 本地预览
 
-安装 Hugo 0.173.1 后，在仓库根目录运行：
+在桌面项目目录里，使用本地的 Hugo 预览草稿。
 
 ```powershell
-hugo server -D
+.\.local\hugo.exe server -D
 ```
 
-打开终端显示的本地地址。修改 Markdown 或样式后，预览会自动刷新。
+首次从 GitHub 克隆仓库时，可安装 Hugo 0.173.1 并使用 `hugo server -D`。打开终端显示的本地地址。修改 Markdown 或样式后，预览会自动刷新。
 
 ## 自动部署
 

@@ -53,13 +53,10 @@ topButton.addEventListener('click', () => {
 const filters = document.querySelectorAll('.filters button');
 const entries = document.querySelectorAll('.entry');
 function filterPosts(category) {
-  let count = 0;
   for (const option of filters) option.setAttribute('aria-pressed', String(option.dataset.category === category));
-  for (const entry of entries) {
-    const match = !category || category === entry.dataset.category;
-    entry.hidden = !match || (!category && count >= 6);
-    if (match) count++;
-  }
+  entries.forEach((entry, index) => {
+    entry.hidden = category ? category !== entry.dataset.category : index >= 6;
+  });
 }
 filterPosts('');
 for (const filter of filters) {
