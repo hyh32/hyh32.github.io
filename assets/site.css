@@ -17,10 +17,8 @@
   --accent: #187957;
   --tint: #e9f6ee;
   --subtle: #f5f8f6;
-  --welcome: #193a35;
-  --sky: #e3f4f8;
   --gutter: clamp(22px, 6.2vw, 84px);
-  --width: 1032px;
+  --width: 940px;
 }
 
 :root[data-theme="dark"] {
@@ -34,8 +32,6 @@
   --accent: #85dab8;
   --tint: #1e3d39;
   --subtle: #192a36;
-  --welcome: #f2f8fc;
-  --sky: #0e213c;
 }
 
 * { box-sizing: border-box; }
@@ -75,8 +71,20 @@ img { display: block; max-width: 100%; }
 .site-header { position: relative; z-index: 4; background: var(--page); border-bottom: 1px solid var(--line); }
 .header-inner, .brand, #navigation, .tools, .icon-btn { display: flex; align-items: center; }
 .header-inner { height: 74px; }
-.brand { gap: 9px; font-size: 21px; font-weight: 750; letter-spacing: -.6px; margin-right: auto; }
-.brand img { width: 43px; height: 43px; margin-left: -3px; }
+.brand {
+  margin-right: auto;
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.032em;
+  text-autospace: ideograph-alpha;
+}
+.brand h1 { font: inherit; }
+.brand::after { content: ""; width: .18em; height: .18em; background: var(--accent); border-radius: 50%; margin: .57em 0 0 .11em; }
+.home-header { border-bottom: 0; padding-top: 54px; }
+.home-header .header-inner { height: auto; }
+.home-header .brand { font-size: clamp(31px, 3.2vw, 40px); }
+.intro { margin-top: 12px; font-size: 16.5px; color: var(--secondary); }
 #navigation { gap: clamp(25px, 2.6vw, 40px); height: 100%; }
 #navigation a { position: relative; padding: 10px 0; font-size: 15.5px; font-weight: 500; }
 #navigation a[aria-current] { color: var(--accent); font-weight: 650; }
@@ -96,81 +104,11 @@ img { display: block; max-width: 100%; }
 .menu-toggle, .menu-toggle[aria-expanded="false"] .icon-close, .menu-toggle[aria-expanded="true"] .icon-menu,
 :root:not([data-theme="dark"]) .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 
-/* The landscape and its light switch share the same coordinate system. */
-.hero {
-  height: clamp(300px, 25vw, 435px);
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--sky);
-  color: var(--welcome);
-}
-.landscape {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max(100%, 1200px);
-  height: 100%;
-  background: url('/images/lakeside.webp') center / 100% 100% no-repeat;
-}
-.landscape::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: url('/images/lakeside-night.webp') center / 100% 100% no-repeat;
-  transition: opacity .45s ease-in-out;
-}
-[data-theme="dark"] .landscape::before { opacity: 1; }
-.cottage { position: absolute; left: 66.5%; top: 44%; width: 11%; height: 27%; border-radius: 20%; }
-.cottage:focus-visible { outline: 2px dashed var(--accent); }
-.cottage::before {
-  content: attr(aria-label);
-  position: absolute;
-  bottom: 107%;
-  left: 50%;
-  transform: translate(-50%, 6px);
-  opacity: 0;
-  font-size: 13px;
-  font-weight: 550;
-  color: var(--ink);
-  background: var(--page);
-  border-radius: 15px;
-  padding: 4px 13px;
-  white-space: nowrap;
-  box-shadow: 0 3px 13px #0a322617;
-  transition: opacity .2s, transform .2s;
-}
-@media (hover: hover) {
-  .cottage:hover::before, .cottage:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
-}
-.welcome { position: relative; pointer-events: none; padding-bottom: 18px; }
-.welcome h1 { font-size: clamp(40px, 3.6vw, 56px); line-height: 1.28; font-weight: 720; letter-spacing: -.035em; }
-.welcome h1 span { position: relative; color: var(--accent); font-weight: 780; letter-spacing: -.045em; }
-.welcome h1 span::after {
-  content: "";
-  position: absolute;
-  width: 108%;
-  height: .17em;
-  left: -2%;
-  bottom: -.045em;
-  border-top: .083em solid #efb04c;
-  border-radius: 60% 48% 0 0;
-  transform: rotate(-2.5deg);
-}
-.welcome p { margin-top: 17px; font-size: clamp(16px, 1.26vw, 19px); letter-spacing: .035em; opacity: .86; }
-.intro-links { margin-top: 19px; display: flex; align-items: center; gap: 24px; }
-.intro-links a { display: inline-flex; align-items: center; gap: 7px; padding-block: 5px; font-size: 15px; font-weight: 600; pointer-events: auto; }
-.intro-links .icon-book { color: var(--accent); }
-
 /* Article index */
-.latest { padding-block: 46px 60px; }
+.latest { padding-block: 52px 48px; }
 .section-heading, .filters, .post-meta, .post-meta time, .archive-link { display: flex; align-items: center; }
 .section-heading { justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.section-heading h2 { font-size: 24px; letter-spacing: -.025em; }
+.section-heading h2 { font-size: 22px; letter-spacing: -.025em; }
 .filters { gap: 8px; }
 .filters button {
   min-width: 56px;
@@ -274,7 +212,6 @@ img { display: block; max-width: 100%; }
 .post-nav small { display: block; font-size: 13px; margin-bottom: 4px; color: var(--muted); }
 .older { margin-left: auto; text-align: right; }
 .missing { text-align: center; }
-.missing img { margin: 0 auto 30px; }
 .missing h1 { font-size: 24px; margin-bottom: 18px; }
 
 /* Search */
@@ -302,8 +239,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 900px) {
   :root { --gutter: 5vw; }
-  .landscape { left: 47%; }
-  .welcome h1 { font-size: 38px; }
+  .home-header { padding-top: 36px; }
   .entry { gap: 24px; }
   .cover { width: 165px; }
   .reading-wrap { --gutter: max(33px, 5vw); }
@@ -332,8 +268,11 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   :root { --gutter: max(20px, 5.5vw); }
   .header-inner { height: 62px; }
-  .brand { font-size: 19px; gap: 6px; }
-  .brand img { width: 38px; height: 38px; }
+  .brand { font-size: 21px; }
+  .home-header { padding-top: 20px; }
+  .home-header .brand { font-size: clamp(24px, 7vw, 30px); }
+  .intro { margin-top: 9px; font-size: 15px; }
+  .tools .github { display: none; }
   .tools { gap: 0; }
   .tools::before { display: none; }
   .menu-toggle { display: flex; }
@@ -350,23 +289,6 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   html:not(.js) .header-inner { height: auto; flex-wrap: wrap; padding-block: 9px; }
   html:not(.js) #navigation { width: 100%; }
-  .hero { height: clamp(337px, 68vw, 365px); align-items: flex-start; }
-  .landscape {
-    width: clamp(820px, 160vw, 1070px);
-    height: auto;
-    aspect-ratio: 4;
-    top: auto;
-    bottom: 0;
-    left: 74%;
-    transform: translateX(-72%);
-    mask-image: linear-gradient(transparent, black 26%);
-  }
-  .welcome { padding-top: 32px; }
-  .welcome h1 { font-size: clamp(30px, 8.6vw, 37px); }
-  .welcome p { margin-top: 11px; font-size: 15px; letter-spacing: .01em; }
-  .intro-links { margin-top: 9px; gap: 22px; }
-  .intro-links a { font-size: 14px; }
-  .intro-links .icon { width: 18px; }
   .latest { padding-block: 30px 38px; }
   .section-heading { flex-wrap: wrap; gap: 10px; padding-bottom: 14px; }
   .section-heading h2 { font-size: 20px; }
@@ -391,7 +313,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 365px) {
   .filters button { padding-inline: 7px; }
-  .welcome p { font-size: 14px; }
+  .intro { font-size: 14px; }
   .entry { gap: 11px; }
   .entry h3 { font-size: 16.5px; }
   .entry .post-meta .icon { display: none; }

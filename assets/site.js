@@ -15,27 +15,22 @@ document.addEventListener('focusin', (event) => {
   if (!event.target.closest('.site-header')) setMenu(false);
 });
 
-const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+const themeButton = document.querySelector('[data-theme-toggle]');
 
-function updateThemeLabels() {
+function updateThemeLabel() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  for (const button of themeButtons) {
-    const cottage = button.classList.contains('cottage');
-    const label = cottage ? (dark ? '迎接清晨' : '点亮小屋') : (dark ? '切换到日间模式' : '切换到夜间模式');
-    button.setAttribute('aria-label', label);
-    button.title = label;
-  }
+  const label = dark ? '切换到浅色模式' : '切换到深色模式';
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
 }
 
-for (const button of themeButtons) {
-  button.addEventListener('click', () => {
-    const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    updateThemeLabels();
-  });
-}
-updateThemeLabels();
+themeButton.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  updateThemeLabel();
+});
+updateThemeLabel();
 
 const topButton = document.querySelector('.back-to-top');
 function updateTopButton() {

@@ -1,5 +1,5 @@
 baseURL = 'https://hyh32.github.io/'
-title = 'Jokak 的小屋'
+title = 'Jokak的blog'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
